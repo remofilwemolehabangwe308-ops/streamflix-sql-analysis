@@ -1,6 +1,6 @@
--- =========================================
--- STREAMFLIX SQL ANALYSIS BUSINESS FINDING
--- =========================================
+
+## STREAMFLIX SQL ANALYSIS BUSINESS FINDING 
+
 
 1. REVENUE ANALYSIS
 select plan,
