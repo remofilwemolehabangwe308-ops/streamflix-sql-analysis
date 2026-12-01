@@ -10,7 +10,7 @@ use streamflix;
 -- Question 1: All Premium users' name
 select user_id, full_name, plan
 from users
-where plan = "Premium";
+where plan = 'Premium';
 
 -- Question 2: All users whose age is missing (IS NULL)
 select user_id, full_name, age
@@ -114,10 +114,10 @@ select plan,
 	round(
 		sum(
 			case
-				when cancel_date is not null then 1
+				when cancel_date is not null then 1.0
                 else 0
 			end
-		) / count(*) * 100,
+		) / count(*) * 100.0,
         2
 	) as plan_cancellation_percentage
 from users
@@ -125,22 +125,25 @@ group by plan;
 
 -- Question 17: Write a query that counts users per country treating both spellings as one
 select country,
-count(
-	case
-		when country = "south africa" then "South Africa"
-        else country
-	end
-    ) as users_number_in_countries
+		CASE
+        	when lower(country) = 'south africa' then 'South Africa'
+            else country
+        END as country,
+        count(*) as number_of_users
 from users
-group by country;
 
+group by 
+	CASE
+    	when lower(country) = 'south africa' 
+        then 'South Africa'
+        else country
+    end;
 -- Question 18: Label each show as Highly rated (8+), Average (<8) or Not rated yet (NULL) 
 select *, 
 	case
-		when rating is null then "Not yet rated"
-        when rating < 8 then "Average"
-        else "Highly rated"
+		when rating is null then 'Not yet rated'
+        when rating < 8 then 'Average'
+        else 'Highly rated'
   end as Label
 from shows;
   
-from shows;
